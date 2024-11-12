@@ -38,9 +38,6 @@ All commands are available via the following Keyboard shortcuts:
   Use `jj backout` to create a new commit that undoes the changes made by the 
   currently selected revision and apply the changes on top of the working-copy.
 
-*Alt-L:* **line-history**
-  EXPERIMENTAL: View history of each line.
-
 *Alt-M:* **merging**
   Start a dialog to select parents for a new merge commit, using `jj new 
   REVISIONS...`. For exactly two parents, a default commit message is 
@@ -134,6 +131,10 @@ All commands are available via the following Keyboard shortcuts:
 *Ctrl-P:* **push-remote**
   Use `jj git fetch --all-remotes` and `jj git push --tracked` to update the 
   local and remote repositories. Pushing needs confirmation after a dry-run.
+
+*Ctrl-R:* **revset-assign**
+  Restart `jj-fzf` using the current query string as new revset for this 
+  repository.
 
 *Ctrl-T:* **toggle-evolog**
   Toggle the preview between `jj evolution-log` and *change_id* diff view.
