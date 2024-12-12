@@ -1,4 +1,4 @@
-# JJ-FZF (HEAD)
+# JJ-FZF (0.24.0)
 
   **jj-fzf** is a text-based user interface for the `jj` version control system,
   built on top of the fuzzy finder `fzf`. **jj-fzf** centers around the `jj log`
@@ -66,7 +66,7 @@
 
 **Alt-B:** _bookmark_
   Use `jj bookmark {create|set -B}` to (re-)assign a bookmark name to the 
-  currently selected revision.
+  currently selected revision (or divergent commit).
 
 **Alt-C:** _commit_
   Use `jj commit` to describe the currently selected revision and create a new 
@@ -98,24 +98,30 @@
 
 **Alt-M:** _merging_
   Start a dialog to select parents for a new merge commit, using `jj new 
-  REVISIONS...`. For exactly two parents, a default commit message is 
-  suggested. Commits with no description are ignored.
+  REVISIONS...`. Possibly rebase the working copy after merge commit creation.
 
 **Alt-N:** _new-before_
   Use `jj new --insert-before` to create and insert a new revision before the 
   currently selected revision (or divergent commit). Creates a new branch for 
   merge commits.
 
+**Alt-O:** _absorb_
+  Use `jj absorb` to split the content diff of the current revision and squash 
+  pieces into related mutable ancestors.
+
 **Alt-P:** _reparenting_
-  Start a dialog to add/delete parents of the current revision.
+  Start a dialog to add/delete parents of the current revision. Also supports 
+  `jj simplify-parents` after reparenting.
 
 **Alt-Q:** _squash-into-parent_
-  Use `jj squash` to move the changes from the currently selected revision into 
-  its parent.
+  Use `jj squash` to move the changes from the currently selected revision (or 
+  divergent commit) into its parent.
 
-**Alt-R:** _rebasing_
+**Alt-R:** _rebase_
   Start a dialog to configure the use of `jj rebase` to rebase a branch, 
-  source, or revision onto, before or after another revision.
+  source, or revision onto, before or after another revision. Also supports `jj 
+  duplicate` on the source revision before rebasing and `jj simplify-parents` 
+  afterwards.
 
 **Alt-S:** _restore-file_
   EXPERIMENTAL: Start a dialog to select a file from the currently selected 
@@ -125,15 +131,10 @@
   EXPERIMENTAL: Enter a tag name to create a new unsigned, annotated tag at the 
   selected revision with `git tag`.
 
-**Alt-U:** _duplicate_
-  Use `jj duplicate` to duplicate the changes of the currently selected 
-  revision and make it the working-copy.
-
 **Alt-V:** _vivifydivergent_
   When a revision has more than one visible commit, it becomes a divergent 
   revision. This command uses `jj new+squash …` to create a new *change_id* 
-  for the currently selected divergent revision, effectively resolving the 
-  divergence.
+  for the currently selected revision, effectively resolving the divergence.
 
 **Alt-W:** _squash-@-into_
   Use `jj squash` to move the changes from the working copy into the currently 
@@ -144,8 +145,8 @@
   revision with the revision immediately before it.
 
 **Alt-Z:** _undo_
-  Use `jj op undo` to undo the last operation performed by `jj` that was not in 
-  itself undone or an undo operation.
+  Use `jj op undo` to undo the last operation performed by `jj` that was not 
+  previously undone.
 
 **Ctrl-↑:** _preview-up_
   Scroll the preview window.
@@ -158,9 +159,10 @@
   currently selected revision.
 
 **Ctrl-D:** _describe_
-  Use `jj describe` to describe the currently selected revision.
+  Use `jj describe` to describe the currently selected revision (or divergent 
+  commit).
 
-**Ctrl-E:** _edit-workspace_
+**Ctrl-E:** _edit_
   Use `jj {edit|new}` to set the currently selected revision (or divergent 
   commit) as the working-copy revision. Will create a new empty commit if the 
   selected revision is immutable.
@@ -171,6 +173,10 @@
 
 **Ctrl-H:** _help_
   Show the *jj-fzf* help and key binding commands.
+
+**Ctrl-I:** _diff_
+  Use `jj diff` to view differences between the currently selected revision and 
+  the working copy.
 
 **Ctrl-L:** _log_
   Use `jj log` to browse the history including patches, starting from the 
