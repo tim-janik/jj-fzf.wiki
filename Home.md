@@ -2,4 +2,4 @@
 
 Pages:
 
-* [[jj-fzf-help]] - jj-fzf --help output
+* [[jj-fzf-help]] - Output of `jj-fzf --man`, the jj-fzf the manual page
