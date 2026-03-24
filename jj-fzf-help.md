@@ -1,6 +1,6 @@
 ---
-date: 2025-10-02
-footer: jj-fzf-0.34.0
+date: 2026-03-24
+footer: jj-fzf-0.38.0
 title: JJ-FZF(1) \| jj-fzf Manual Page
 ---
 
@@ -143,7 +143,8 @@ commit or change IDs.
 Most **jj-fzf** commands operate on the current revision under the fzf
 pointer and/or a set of previously selected revisions (use *Tab* or
 *Shift-Tab* to change selection). All dialogs can be closed at any point
-with *Escape*.
+with *Escape*. The layout of the preview window can be adjusted with
+*F11*.
 
 ## KEY BINDINGS FOR JJ-FZF
 
@@ -179,8 +180,8 @@ into a new commit with an empty description.
 
 ### *Alt-J*: **inject**
 
-Inject the currently selected revision(s) as historic commit(s) before
-@.
+Inject the currently selected revision as historic diff before @ while
+preserving its content.
 
 ### *Alt-N*: **new-a**
 
@@ -236,6 +237,10 @@ Use `jj redo` to redo the last undo operation performed by `jj undo`.
 Use `jj undo` to undo the last operation performed by `jj` that was not
 previously undone.
 
+### *Ctrl-B*: **nospace**
+
+Cycle between preview diff display with and without whitespace.
+
 ### *Ctrl-D*: **describe**
 
 Use `jj describe` to describe the currently selected revision.
@@ -267,16 +272,25 @@ working copy into a new commit.
 Use `jj git fetch` and `jj git push --tracked --deleted` to update the
 local and remote repositories. Pushing needs confirmation after a
 dry-run. Tries to push all refs if no revisions are currently selected.
+Uses `jj push` if that is configured as an alias for `jj-pre-push`.
 
 ### *Ctrl-S*: **synth**
 
 Use `jj describe` to edit a synthetic LLM generated description of the
 currently selected revision.
 
+### *Ctrl-T*: **types**
+
+Toggle display of a two letter file type diff in the log view.
+
 ### *Ctrl-V*: **evolog**
 
 Use `jj evolog` to browse the evolution of the selected revision. Inject
 historic commits into the ancestry without changing descendants.
+
+### *Ctrl-W*: **wdiff**
+
+Toggle preview diff display between line diff and word diff.
 
 ### *Ctrl-Z*: **shell**
 
@@ -293,6 +307,10 @@ states. Since `jj` tracks bookmarks locally and on remotes (like
 `@origin`), a bookmark can exist in several states. The dialog
 simplifies this by showing a single, most significant state for each
 bookmark and only takes `@origin` as remote into consideration:
+
+`[Pending]`  
+The bookmark exists locally and is tracking a remote bookmark that has
+yet to be pushed.
 
 `[Deleted]`  
 The bookmark is deleted locally but is still tracked on a remote, the
@@ -343,7 +361,8 @@ View details
 
 ### *Alt-J*: **Inject**
 
-Inject the selected commit as historic parent before the input revision.
+Inject the selected commit as historic diff while preserving the input
+revision.
 
 ### *Enter*: **Show**
 
@@ -431,10 +450,6 @@ Simplify-Parents of the revisions after rebasing
 
 Ignore-Immutable permits rebasing immutable commits
 
-### *Ctrl-D*: **Destination**
-
-Destination — pick the target to rebase onto
-
 ### *Ctrl-A*: **After**
 
 After — pick the target to insert after
@@ -442,6 +457,14 @@ After — pick the target to insert after
 ### *Ctrl-B*: **Before**
 
 Before — pick the target to insert before
+
+### *Ctrl-D*: **Destination**
+
+Destination — pick the target to rebase onto
+
+### *Ctrl-W*: **Word-level**
+
+Word-level merging — merge words not lines
 
 # CONFIGURATION
 
@@ -458,10 +481,17 @@ The default commit display template for the log view is configured via
 default, use:
 `jj config set --user jj-fzf.log_template builtin_log_oneline`
 
+The `jj-fzf.log-mode` configuration setting stores whether each commit
+in the log view also includes a two letter file type diff.
+
 The configuration setting `jj-fzf.show-keys` determines if an **fzf**
 header is shown that displays active key bindings. Pre-generated commit
 messages for `jj describe` are provided as a temporary config value in
 `template-aliases.default_commit_description`.
+
+If an `aliases.push` command is configured to run `jj-pre-push` and the
+workspace contains a `.pre-commit-config.yaml` file, pushing will use
+`jj push` so any **pre-commit** hooks are executed first.
 
 ## LLM CONFIGURATION
 
@@ -508,3 +538,6 @@ For revset expressions, see:
 For using `default_commit_description` in `draft_commit_description`
 customization, see:  
 <https://jj-vcs.github.io/jj/latest/config/#default-description>
+
+For **pre-commit** hooks via `jj-pre-push`, see:  
+<https://github.com/acarapetis/jj-pre-push>
